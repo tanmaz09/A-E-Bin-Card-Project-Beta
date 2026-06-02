@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BinCard ERP — American & Efird (Bangladesh) Ltd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f1;--bg2:#ffffff;--bg3:#efefeb;--sidebar:#16211a;
+  --text:#1a1a18;--text2:#6b6b65;--text3:#9b9b95;
+  --border:#e0dfd8;--accent:#2d6a4f;--accent2:#52b788;--accent3:#b7e4c7;
+  --danger:#c44536;--warn:#e07c24;--info:#2563eb;
+  --card:#ffffff;--radius:10px;
+  font-family:'DM Sans',sans-serif;
+}
+[data-dark="true"]{
+  --bg:#0f1410;--bg2:#161d17;--bg3:#1e271f;--sidebar:#0a0f0b;
+  --text:#e8f0ea;--text2:#8a9e8d;--text3:#566458;
+  --border:#253028;--card:#161d17;
+}
+body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+.app{display:flex;min-height:100vh}
+
+/* ── Sidebar ── */
+.sidebar{width:224px;min-width:224px;background:var(--sidebar);color:#c8d8cc;display:flex;flex-direction:column;transition:width .22s cubic-bezier(.4,0,.2,1);position:fixed;top:0;bottom:0;left:0;z-index:20;overflow:hidden}
+.sidebar.collapsed{width:56px;min-width:56px}
+.logo{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.logo-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;box-shadow:0 2px 8px rgba(45,106,79,.4)}
+.logo-text{font-weight:600;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;transition:opacity .18s}
+.logo-text small{display:block;font-size:10px;opacity:.4;font-weight:400;letter-spacing:.02em}
+.sidebar.collapsed .logo-text{opacity:0;width:0}
+.nav{flex:1;padding:8px 0;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;color:rgba(200,216,204,.5);font-size:13px;transition:all .14s;white-space:nowrap;border-radius:0}
+.nav-item:hover{background:rgba(82,183,136,.1);color:rgba(200,216,204,.85)}
+.nav-item.active{background:rgba(82,183,136,.18);color:var(--accent2);font-weight:500}
+.nav-item i{font-size:16px;flex-shrink:0;width:20px;text-align:center}
+.nav-label{overflow:hidden;transition:opacity .18s}
+.sidebar.collapsed .nav-label{opacity:0;width:0}
+.nav-section{padding:14px 16px 4px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.2);white-space:nowrap;overflow:hidden;transition:opacity .18s}
+.sidebar.collapsed .nav-section{opacity:0}
+.user-bar{padding:12px 16px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:8px}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:#fff}
+.user-info{overflow:hidden;flex:1;transition:opacity .18s}
+.user-name{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(200,216,204,.85)}
+.user-role{font-size:10px;color:rgba(200,216,204,.35)}
+.sidebar.collapsed .user-info{opacity:0;width:0}
+
+/* ── Main ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;margin-left:224px;transition:margin-left .22s cubic-bezier(.4,0,.2,1)}
+.main.collapsed{margin-left:56px}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;height:52px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.topbar-left{flex:1}
+.topbar-title{font-size:15px;font-weight:600}
+.topbar-sub{font-size:11px;color:var(--text3);margin-top:1px;letter-spacing:.01em}
+.topbar-actions{display:flex;gap:6px;align-items:center}
+.separator{width:1px;height:20px;background:var(--border);margin:0 4px}
+.content{flex:1;overflow-y:auto;padding:24px}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);transition:all .14s;font-family:inherit;white-space:nowrap;line-height:1}
+.btn:hover{background:var(--bg3);border-color:var(--text3)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:#245c43;border-color:#245c43}
+.btn-success{background:#16a34a;color:#fff;border-color:#16a34a}
+.btn-success:hover{background:#15803d;border-color:#15803d}
+.btn-info{background:var(--info);color:#fff;border-color:var(--info)}
+.btn-info:hover{background:#1d4ed8;border-color:#1d4ed8}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:6px}
+.btn-icon{padding:6px;border-radius:7px;border:1px solid var(--border);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--text2);transition:all .14s;font-size:16px}
+.btn-icon:hover{background:var(--bg3);color:var(--text);border-color:var(--text3)}
+
+/* ── Cards & Grid ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:600;color:var(--text)}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px}
+.stat-label{font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+.stat-val{font-size:26px;font-weight:600;color:var(--text);line-height:1;font-variant-numeric:tabular-nums}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:4px}
+.stat-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ic-green{background:#e8f5ef;color:var(--accent)}[data-dark="true"] .ic-green{background:#162e22}
+.ic-blue{background:#e8f0fc;color:var(--info)}[data-dark="true"] .ic-blue{background:#152040}
+.ic-amber{background:#fef3e2;color:var(--warn)}[data-dark="true"] .ic-amber{background:#2d1e0a}
+.ic-red{background:#fde8e6;color:var(--danger)}[data-dark="true"] .ic-red{background:#2d1210}
+
+/* ── Table ── */
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{text-align:left;padding:8px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);border-bottom:1px solid var(--border);font-weight:600;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+tbody tr:hover{background:var(--bg3)}
+tbody td{padding:9px 10px;color:var(--text);vertical-align:middle}
+.table-wrap{overflow-x:auto}
+
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
+.badge-green{background:#e8f5ef;color:#1a6637}[data-dark="true"] .badge-green{background:#162e22;color:var(--accent2)}
+.badge-red{background:#fde8e6;color:var(--danger)}[data-dark="true"] .badge-red{background:#2d1210;color:#f08070}
+.badge-blue{background:#e8f0fc;color:var(--info)}[data-dark="true"] .badge-blue{background:#152040;color:#90aef8}
+.badge-amber{background:#fef3e2;color:var(--warn)}[data-dark="true"] .badge-amber{background:#2d1e0a;color:#f0a060}
+.badge-gray{background:var(--bg3);color:var(--text2)}
+.badge-purple{background:#f3e8fc;color:#7c3aed}[data-dark="true"] .badge-purple{background:#2a1540;color:#c084fc}
+.loc-badge{display:inline-flex;width:22px;height:22px;border-radius:5px;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.loc-A{background:#e8f0fc;color:var(--info)}[data-dark="true"] .loc-A{background:#152040;color:#90aef8}
+.loc-B{background:#e8f5ef;color:var(--accent)}[data-dark="true"] .loc-B{background:#162e22;color:var(--accent2)}
+.loc-C{background:#fef3e2;color:var(--warn)}[data-dark="true"] .loc-C{background:#2d1e0a;color:#f0a060}
+.loc-D{background:#f3e8fc;color:#7c3aed}[data-dark="true"] .loc-D{background:#2a1540;color:#c084fc}
+
+/* ── Forms ── */
+input,select,textarea{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text);font-family:inherit;transition:border-color .14s,box-shadow .14s;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(82,183,136,.15)}
+input:disabled{opacity:.5;cursor:not-allowed}
+label{font-size:12px;font-weight:500;color:var(--text2);display:block;margin-bottom:5px}
+.form-group{margin-bottom:14px}
+.form-row{display:grid;gap:12px}
+.field-hint{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* ── Modals ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
+.modal{background:var(--card);border-radius:14px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal-header{padding:20px 20px 14px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--border);gap:12px}
+.modal-title{font-size:15px;font-weight:600}
+.modal-subtitle{font-size:12px;color:var(--text2);margin-top:2px}
+.modal-body{padding:20px}
+.modal-footer{padding:0 20px 20px;display:flex;gap:8px;justify-content:flex-end}
+
+/* ── Wizard Steps ── */
+.wizard-steps{display:flex;gap:0;margin-bottom:24px;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.wizard-step{flex:1;padding:10px 14px;text-align:center;font-size:12px;font-weight:500;color:var(--text3);background:var(--bg);border-right:1px solid var(--border);transition:all .2s;cursor:default;display:flex;align-items:center;justify-content:center;gap:6px}
+.wizard-step:last-child{border-right:none}
+.wizard-step.active{background:var(--accent);color:#fff}
+.wizard-step.done{background:var(--bg3);color:var(--accent2)}
+.wizard-step .step-num{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:rgba(255,255,255,.25);flex-shrink:0}
+.wizard-step.active .step-num{background:rgba(255,255,255,.3)}
+.wizard-step.done .step-num{background:var(--accent2);color:#fff}
+
+/* ── Lot picker card ── */
+.lot-card{border:2px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all .15s;background:var(--card)}
+.lot-card:hover{border-color:var(--accent2);background:var(--bg3)}
+.lot-card.selected{border-color:var(--accent2);background:rgba(82,183,136,.08)}
+.lot-card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lot-num{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--text)}
+.lot-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 10px;margin-top:6px}
+.lot-field{font-size:11px;color:var(--text2)}
+.lot-field strong{color:var(--text);font-weight:500}
+.lot-balance{font-size:18px;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums;margin-top:4px}
+.lot-balance-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+
+/* ── Quick action cards ── */
+.qa-card{border:2px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:all .15s;background:var(--card);display:flex;align-items:center;gap:12px}
+.qa-card:hover{border-color:var(--accent2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.qa-card.active{border-color:var(--accent);background:rgba(45,106,79,.07)}
+.qa-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+
+/* ── Misc ── */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px}
+.login-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px;width:100%;max-width:400px;box-shadow:0 4px 40px rgba(0,0,0,.08)}
+.login-logo{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.login-logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 4px 16px rgba(45,106,79,.35)}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text2)}
+.font-mono{font-family:'JetBrains Mono',monospace}
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:0 10px;width:240px;transition:border-color .14s}
+.search-bar:focus-within{border-color:var(--accent2)}
+.search-bar input{border:none;background:transparent;padding:7px 4px;font-size:13px;width:100%;box-shadow:none!important}
+.progress-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.tab-bar{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.tab{padding:8px 16px;font-size:13px;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .14s;white-space:nowrap}
+.tab.active{color:var(--accent2);border-bottom-color:var(--accent2);font-weight:500}
+.qr-wrap{background:#fff;padding:14px;border-radius:10px;display:inline-block}
+.alert{padding:10px 14px;border-radius:8px;font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.alert-info{background:#e8f0fc;color:#1d4ed8;border:1px solid #bfdbfe}
+[data-dark="true"] .alert-info{background:#152040;color:#90aef8;border-color:#1e3a6e}
+.alert-success{background:#e8f5ef;color:#166534;border:1px solid var(--accent3)}
+[data-dark="true"] .alert-success{background:#162e22;color:var(--accent2);border-color:#1a4d2e}
+.alert-error{background:#fde8e6;color:#c44536;border:1px solid #fca5a5}
+.alert-warn{background:#fef3e2;color:#92400e;border:1px solid #fde68a}
+.empty-state{text-align:center;padding:48px 20px;color:var(--text3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty-state i{font-size:32px;opacity:.4}
+.trend-up{color:#16a34a;font-weight:500}
+.trend-down{color:var(--danger);font-weight:500}
+.divider{height:1px;background:var(--border);margin:16px 0}
+
+/* ── Lot search autocomplete ── */
+.lot-search-wrap{position:relative}
+.lot-dropdown{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--card);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.15);z-index:50;max-height:260px;overflow-y:auto}
+.lot-option{padding:10px 12px;cursor:pointer;transition:background .1s;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.lot-option:last-child{border-bottom:none}
+.lot-option:hover,.lot-option.highlighted{background:var(--bg3)}
+.lot-option-num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--text);min-width:60px}
+.lot-option-info{font-size:12px;color:var(--text2);flex:1}
+.lot-option-bal{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent2);font-weight:600}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .grid-4{grid-template-columns:1fr 1fr}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .main{margin-left:56px}
+  .sidebar{width:56px}
+  .sidebar .nav-label,.sidebar .logo-text,.sidebar .user-info,.sidebar .nav-section{opacity:0;width:0;overflow:hidden}
+  .content{padding:16px}
+}
+@media print{
+  .sidebar,.topbar,.modal-overlay,.btn,.btn-icon,.tab-bar{display:none!important}
+  .main{margin-left:0!important}
+  .content{padding:0}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const {useState,useEffect,useRef,useCallback,useMemo}=React;
+const h=React.createElement;
+
+/* ────────────── Constants ────────────── */
+const ROLES={
+  admin:{label:'Admin',color:'badge-red',perms:['view','add_lot','add_txn','edit','delete','manage_users','reports']},
+  manager:{label:'Manager',color:'badge-blue',perms:['view','add_lot','add_txn','reports']},
+  operator:{label:'Operator',color:'badge-green',perms:['view','add_txn']},
+  viewer:{label:'Viewer',color:'badge-gray',perms:['view']}
+};
+const DEFAULT_USERS=[
+  {id:1,name:'Rahim Ahmed',username:'admin',password:'admin123',role:'admin',email:'rahim@ae.com',active:true},
+  {id:2,name:'Karim Hassan',username:'manager',password:'mgr123',role:'manager',email:'karim@ae.com',active:true},
+  {id:3,name:'Nafisa Islam',username:'operator',password:'op123',role:'operator',email:'nafisa@ae.com',active:true},
+  {id:4,name:'Tanvir Hossain',username:'viewer',password:'view123',role:'viewer',email:'tanvir@ae.com',active:true}
+];
+const SUPPLIERS=['METRO THREADS','GUNZE LTD','FUJIX LTD','AMANN GROUP','EASTERN YARNS','NEXGEN FIBERS','PIONEER SPINNERS','A&E THREADS','COATS PLC','SUPD GLOBAL LLC'];
+const LOCATIONS=['A','B','C','D'];
+const TKT_OPTIONS=['PC40','PC60','PC80','PC90','PC100','PC120'];
+const PKG_OPTIONS=['10/2','12/2','18/2','20/2','25/2','30/2','35/2','40/2','45/2'];
+const TX_TYPES=['Receive','Issue','Both'];
+
+/* ────────────── Helpers ────────────── */
+function fmt(n){return typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:2}):''}
+function today(){const d=new Date();return`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`}
+
+/* ────────────── Seed Data ────────────── */
+const SEED=(function(){
+  const lots=[
+    {lotNo:72950,tkt:'PC60',pkgSize:'18/2',supplier:'METRO THREADS',openingBalance:6466.79,location:'A'},
+    {lotNo:69906,tkt:'PC120',pkgSize:'45/2',supplier:'SUPD GLOBAL LLC',openingBalance:4258.39,location:'A'},
+    {lotNo:46224,tkt:'PC90',pkgSize:'35/2',supplier:'NEXGEN FIBERS',openingBalance:6629.87,location:'C'},
+    {lotNo:98569,tkt:'PC100',pkgSize:'25/2',supplier:'GUNZE LTD',openingBalance:9986.52,location:'B'},
+    {lotNo:43435,tkt:'PC100',pkgSize:'25/2',supplier:'GUNZE LTD',openingBalance:6781.87,location:'B'},
+    {lotNo:50180,tkt:'PC60',pkgSize:'18/2',supplier:'METRO THREADS',openingBalance:2707.39,location:'B'},
+    {lotNo:52562,tkt:'PC100',pkgSize:'25/2',supplier:'GUNZE LTD',openingBalance:3385.86,location:'A'},
+    {lotNo:37464,tkt:'PC60',pkgSize:'20/2',supplier:'AMANN GROUP',openingBalance:6829.89,location:'A'},
+    {lotNo:31348,tkt:'PC80',pkgSize:'30/2',supplier:'PIONEER SPINNERS',openingBalance:4631.24,location:'D'},
+    {lotNo:52918,tkt:'PC40',pkgSize:'10/2',supplier:'A&E THREADS',openingBalance:6748.84,location:'A'},
+    {lotNo:70209,tkt:'PC40',pkgSize:'12/2',supplier:'EASTERN YARNS',openingBalance:9037.72,location:'A'},
+    {lotNo:89574,tkt:'PC60',pkgSize:'20/2',supplier:'AMANN GROUP',openingBalance:9882.23,location:'A'},
+    {lotNo:90599,tkt:'PC40',pkgSize:'12/2',supplier:'EASTERN YARNS',openingBalance:8114.27,location:'B'},
+    {lotNo:31775,tkt:'PC100',pkgSize:'25/2',supplier:'GUNZE LTD',openingBalance:3854.32,location:'B'},
+    {lotNo:84130,tkt:'PC60',pkgSize:'20/2',supplier:'AMANN GROUP',openingBalance:8364.52,location:'A'},
+    {lotNo:46144,tkt:'PC60',pkgSize:'18/2',supplier:'METRO THREADS',openingBalance:9674.61,location:'B'},
+    {lotNo:75265,tkt:'PC120',pkgSize:'40/2',supplier:'FUJIX LTD',openingBalance:4216.09,location:'D'},
+    {lotNo:97123,tkt:'PC120',pkgSize:'40/2',supplier:'FUJIX LTD',openingBalance:8626.82,location:'B'},
+    {lotNo:48402,tkt:'PC100',pkgSize:'25/2',supplier:'GUNZE LTD',openingBalance:2161.80,location:'D'},
+    {lotNo:69018,tkt:'PC120',pkgSize:'40/2',supplier:'FUJIX LTD',openingBalance:8629.34,location:'C'},
+    {lotNo:70870,tkt:'PC40',pkgSize:'12/2',supplier:'EASTERN YARNS',openingBalance:7186.65,location:'A'},
+    {lotNo:47864,tkt:'PC100',pkgSize:'25/2',supplier:'GUNZE LTD',openingBalance:5120.89,location:'B'},
+    {lotNo:39959,tkt:'PC60',pkgSize:'20/2',supplier:'AMANN GROUP',openingBalance:6426.50,location:'D'},
+    {lotNo:80487,tkt:'PC40',pkgSize:'10/2',supplier:'A&E THREADS',openingBalance:4520.16,location:'C'},
+    {lotNo:43462,tkt:'PC120',pkgSize:'40/2',supplier:'FUJIX LTD',openingBalance:5917.00,location:'C'},
+    {lotNo:94306,tkt:'PC120',pkgSize:'40/2',supplier:'FUJIX LTD',openingBalance:9772.67,location:'B'},
+    {lotNo:64408,tkt:'PC80',pkgSize:'30/2',supplier:'COATS PLC',openingBalance:2631.77,location:'B'},
+    {lotNo:30874,tkt:'PC40',pkgSize:'10/2',supplier:'A&E THREADS',openingBalance:2356.30,location:'C'},
+    {lotNo:89299,tkt:'PC100',pkgSize:'25/2',supplier:'GUNZE LTD',openingBalance:2642.70,location:'A'},
+    {lotNo:31508,tkt:'PC40',pkgSize:'12/2',supplier:'EASTERN YARNS',openingBalance:6298.20,location:'A'},
+    {lotNo:81477,tkt:'PC40',pkgSize:'10/2',supplier:'A&E THREADS',openingBalance:8028.55,location:'D'},
+    {lotNo:61468,tkt:'PC40',pkgSize:'12/2',supplier:'EASTERN YARNS',openingBalance:7585.86,location:'A'},
+    {lotNo:72772,tkt:'PC90',pkgSize:'35/2',supplier:'NEXGEN FIBERS',openingBalance:6845.64,location:'C'},
+    {lotNo:25590,tkt:'PC90',pkgSize:'35/2',supplier:'NEXGEN FIBERS',openingBalance:6772.50,location:'C'},
+    {lotNo:55310,tkt:'PC60',pkgSize:'20/2',supplier:'AMANN GROUP',openingBalance:3650.97,location:'C'},
+    {lotNo:93131,tkt:'PC120',pkgSize:'40/2',supplier:'FUJIX LTD',openingBalance:8278.96,location:'A'},
+    {lotNo:20998,tkt:'PC60',pkgSize:'20/2',supplier:'AMANN GROUP',openingBalance:7946.36,location:'D'},
+  ];
+  const txRaw=[
+    [72950,'14/07/2024',300000,'Receive',1534.62,0],[72950,'15/07/2024',300001,'Receive',1230.42,0],
+    [72950,'16/07/2024',300002,'Receive',1478.19,0],[72950,'22/07/2024',300004,'Receive',1826.79,0],
+    [72950,'26/07/2024',300005,'Issue',0,982.5],[69906,'30/01/2025',300007,'Issue',0,1408.33],
+    [69906,'07/02/2025',300009,'Both',3100.19,1390.98],[98569,'28/12/2024',300018,'Receive',1054.19,0],
+    [98569,'01/01/2025',300019,'Issue',0,325.17],[98569,'04/01/2025',300020,'Both',1411.67,1303.54],
+    [43435,'24/04/2024',300024,'Both',1256.85,528.85],[43435,'26/04/2024',300025,'Issue',0,393.72],
+    [43435,'08/05/2024',300030,'Issue',0,307.05],[50180,'23/08/2024',300031,'Receive',3108.09,0],
+    [50180,'24/08/2024',300032,'Issue',0,588.33],[52562,'13/10/2024',300034,'Receive',834.68,0],
+    [52562,'14/10/2024',300035,'Both',1154.05,725.87],[37464,'17/10/2024',300042,'Both',2101.7,226.71],
+    [37464,'26/10/2024',300044,'Receive',2101.8,0],[31348,'31/01/2025',300046,'Issue',0,584.26],
+    [31348,'04/02/2025',300048,'Receive',777.42,0],[52918,'08/11/2024',300054,'Both',1328.4,1363.69],
+    [52918,'12/11/2024',300056,'Receive',2604.6,0],[70209,'04/05/2024',300062,'Receive',2933.65,0],
+    [70209,'08/05/2024',300064,'Issue',0,896.28],[89574,'10/08/2024',300069,'Both',3250.29,914.11],
+    [90599,'28/05/2024',300073,'Issue',0,394.52],[90599,'29/05/2024',300074,'Both',2228.07,684.76],
+    [31775,'12/12/2024',300080,'Receive',3084.75,0],[31775,'28/12/2024',300085,'Issue',0,430.55],
+    [84130,'01/09/2024',300088,'Receive',2562.94,0],[46144,'28/04/2024',300092,'Receive',2674.27,0],
+    [46144,'29/04/2024',300093,'Issue',0,693.68],[75265,'29/03/2024',300097,'Issue',0,686.7],
+    [75265,'09/04/2024',300100,'Receive',1840.06,0],[97123,'10/01/2025',300104,'Both',865.2,1382.55],
+    [97123,'15/01/2025',300106,'Receive',2266.22,0],[48402,'28/12/2024',300108,'Issue',0,250.67],
+    [48402,'30/12/2024',300109,'Both',3482.62,477.37],[69018,'28/06/2024',300111,'Receive',2436.92,0],
+    [69018,'01/07/2024',300113,'Both',1699.8,1236.18],[70870,'09/01/2024',300116,'Receive',2314.55,0],
+    [70870,'16/01/2024',300118,'Issue',0,1400.75],[47864,'07/11/2024',300122,'Both',3384.13,302.4],
+    [39959,'16/10/2024',300126,'Both',521.71,643.51],[39959,'20/10/2024',300128,'Receive',2630.46,0],
+    [80487,'04/05/2024',300132,'Receive',3298.84,0],[43462,'08/07/2024',300135,'Both',3124.04,502.49],
+    [94306,'13/01/2025',300139,'Issue',0,1133.04],[94306,'19/01/2025',300141,'Receive',761.24,0],
+    [64408,'08/01/2025',300143,'Both',1022.37,701.03],[64408,'09/01/2025',300144,'Issue',0,809.91],
+    [30874,'11/10/2024',300148,'Issue',0,343.93],[30874,'17/10/2024',300150,'Receive',2910.02,0],
+    [89299,'08/05/2024',300153,'Issue',0,896.45],[89299,'18/05/2024',300155,'Receive',2232.09,0],
+    [31508,'22/01/2025',300157,'Both',2323.67,341.33],[31508,'30/01/2025',300160,'Receive',2256.7,0],
+    [81477,'20/01/2025',300163,'Receive',963.65,0],[81477,'24/01/2025',300164,'Issue',0,1307.19],
+    [61468,'08/03/2024',300168,'Issue',0,797.16],[61468,'11/03/2024',300170,'Issue',0,564.53],
+    [61468,'16/03/2024',300172,'Issue',0,553.82],[72772,'03/10/2024',300174,'Receive',572.8,0],
+    [72772,'16/10/2024',300177,'Issue',0,1340.49],[25590,'08/05/2024',300179,'Receive',2532.28,0],
+    [25590,'14/05/2024',300181,'Receive',1186.42,0],[55310,'18/02/2024',300184,'Receive',1810.85,0],
+    [55310,'26/02/2024',300186,'Both',750.23,289.05],[93131,'19/03/2024',300187,'Both',707.13,521.08],
+    [93131,'25/03/2024',300189,'Issue',0,1366.36],[20998,'17/03/2024',300191,'Issue',0,1346.87],
+    [20998,'22/03/2024',300193,'Receive',2059.5,0]
+  ];
+  const lotsMap={};
+  lots.forEach(l=>{lotsMap[l.lotNo]={...l,balance:l.openingBalance,boxCount:0}});
+  const transactions=txRaw.map(r=>{
+    const lot=lotsMap[r[0]];
+    const boxIdx=(lot?lot.boxCount:0)+1;
+    if(lot)lot.boxCount=boxIdx;
+    const bal=lot?parseFloat((lot.balance+r[4]-r[5]).toFixed(2)):0;
+    const ob=lot?lot.balance:0;
+    if(lot)lot.balance=bal;
+    return{id:r[2],lotNo:r[0],tkt:lot?lot.tkt:'',pkgSize:lot?lot.pkgSize:'',supplier:lot?lot.supplier:'',
+      boxNo:`BX-${r[0]}-${String(boxIdx).padStart(3,'0')}`,date:r[1],voucherNo:r[2],
+      transactionType:r[3],received:r[4],issued:r[5],balance:bal,openingBalance:ob,location:lot?lot.location:'',by:'System Import'};
+  });
+  return{lots:Object.values(lotsMap),transactions,nextVoucher:302765};
+}());
+
+/* ────────────── localStorage hook ────────────── */
+function useLS(key,def){
+  const[v,sv]=useState(()=>{try{const s=localStorage.getItem(key);return s?JSON.parse(s):def}catch{return def}});
+  const set=useCallback(val=>{sv(prev=>{const n=typeof val==='function'?val(prev):val;try{localStorage.setItem(key,JSON.stringify(n))}catch{}return n});},[key]);
+  return[v,set];
+}
+
+/* ────────────── Lot Search Input (smart autocomplete) ────────────── */
+function LotSearchInput({lots,value,onChange,onSelect,placeholder}){
+  const[open,setOpen]=useState(false);
+  const[hi,setHi]=useState(0);
+  const ref=useRef(null);
+  const filtered=useMemo(()=>{
+    if(!value)return lots.slice(0,8);
+    const q=String(value).toLowerCase();
+    return lots.filter(l=>String(l.lotNo).includes(q)||l.supplier.toLowerCase().includes(q)||l.tkt.toLowerCase().includes(q)).slice(0,10);
+  },[value,lots]);
+  useEffect(()=>{setHi(0)},[value]);
+  useEffect(()=>{
+    function click(e){if(ref.current&&!ref.current.contains(e.target))setOpen(false);}
+    document.addEventListener('mousedown',click);return()=>document.removeEventListener('mousedown',click);
+  },[]);
+  function pick(l){onSelect(l);setOpen(false);}
+  function onKey(e){
+    if(!open)return;
+    if(e.key==='ArrowDown'){e.preventDefault();setHi(h=>Math.min(h+1,filtered.length-1));}
+    else if(e.key==='ArrowUp'){e.preventDefault();setHi(h=>Math.max(h-1,0));}
+    else if(e.key==='Enter'&&filtered[hi]){e.preventDefault();pick(filtered[hi]);}
+    else if(e.key==='Escape'){setOpen(false);}
+  }
+  return h('div',{className:'lot-search-wrap',ref},
+    h('input',{
+      value,placeholder:placeholder||'Type lot number or supplier…',
+      onChange:e=>{onChange(e.target.value);setOpen(true);},
+      onFocus:()=>setOpen(true),onKeyDown:onKey,
+      autoComplete:'off'
+    }),
+    open&&filtered.length>0&&h('div',{className:'lot-dropdown'},
+      filtered.map((l,i)=>h('div',{
+        key:l.lotNo,className:'lot-option'+(i===hi?' highlighted':''),
+        onMouseDown:e=>{e.preventDefault();pick(l);}
+      },
+        h('span',{className:'lot-option-num'},l.lotNo),
+        h('span',{className:'lot-option-info'},l.supplier+' · '+l.tkt+' · '+l.pkgSize+' · Loc '+l.location),
+        h('span',{className:'lot-option-bal'},fmt(l.balance))
+      ))
+    )
+  );
+}
+
+/* ────────────── QR Modal ────────────── */
+function QRModal({data,onClose}){
+  const ref=useRef(null);
+  useEffect(()=>{
+    if(ref.current&&data){
+      ref.current.innerHTML='';
+      try{new QRCode(ref.current,{text:data.text||'data',width:180,height:180,correctLevel:QRCode.CorrectLevel.M});}
+      catch(ex){ref.current.innerHTML='<p style="color:red">QR Error</p>';}
+    }
+  },[data]);
+  function doPrint(){
+    const w=window.open('','_blank','width=480,height:640');
+    const qrHtml=ref.current?ref.current.innerHTML:'';
+    w.document.write(`<!DOCTYPE html><html><head><title>BinCard QR — ${data.title||''}</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',sans-serif;padding:28px;color:#111;background:#fff;max-width:360px;margin:0 auto}
+    .header{text-align:center;margin-bottom:18px;border-bottom:2px solid #2d6a4f;padding-bottom:14px}
+    .co{font-size:11px;color:#666;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+    h3{font-size:18px;font-weight:700;color:#1a1a18;margin:0 0 2px}
+    .sub{font-size:12px;color:#666}
+    .qr-box{text-align:center;margin:18px 0;padding:14px;border:1px solid #e0e0d8;border-radius:10px;background:#fafaf8}
+    .qr-box img,.qr-box canvas{display:inline-block}
+    table{width:100%;border-collapse:collapse;font-size:12px;margin-top:16px}
+    tr:nth-child(even){background:#f5f4f1}
+    td{padding:6px 10px}td:first-child{color:#666;font-weight:500;width:40%}td:last-child{font-family:'JetBrains Mono',monospace;font-weight:600}
+    .footer{margin-top:20px;text-align:center;font-size:10px;color:#aaa;border-top:1px solid #e8e8e0;padding-top:10px}
+    .accent{color:#2d6a4f;font-weight:700}
+    </style></head><body>
+    <div class="header">
+      <div class="co">American &amp; Efird (Bangladesh) Ltd.</div>
+      <h3>${data.title||''}</h3>
+      <div class="sub">${data.subtitle||''}</div>
+    </div>
+    <div class="qr-box">${qrHtml}</div>
+    <table>${(data.fields||[]).map(f=>`<tr><td>${f.label}</td><td class="${f.accent?'accent':''}">${f.value}</td></tr>`).join('')}</table>
+    <div class="footer">BinCard ERP v2.0 &nbsp;·&nbsp; Printed ${new Date().toLocaleString()}</div>
+    </body></html>`);
+    w.document.close();w.focus();
+    setTimeout(()=>w.print(),400);
+  }
+  if(!data)return null;
+  return h('div',{className:'modal-overlay',onClick:onClose},
+    h('div',{className:'modal',onClick:e=>e.stopPropagation(),style:{maxWidth:440}},
+      h('div',{className:'modal-header'},
+        h('div',null,h('div',{className:'modal-title'},'Transaction QR Code'),h('div',{className:'modal-subtitle'},data.subtitle||'')),
+        h('button',{className:'btn-icon',onClick:onClose},h('i',{className:'ti ti-x'}))
+      ),
+      h('div',{className:'modal-body',style:{textAlign:'center'}},
+        h('h3',{style:{marginBottom:2,fontSize:16}},data.title||''),
+        h('div',{className:'qr-wrap',style:{margin:'16px auto'}},h('div',{ref})),
+        h('table',{style:{margin:'0 auto',borderCollapse:'collapse',fontSize:12,textAlign:'left',width:'100%'}},
+          h('tbody',null,(data.fields||[]).map((f,i)=>
+            h('tr',{key:i,style:{borderBottom:'1px solid var(--border)'}},
+              h('td',{style:{padding:'5px 10px',color:'var(--text2)',width:'40%'}},f.label),
+              h('td',{style:{padding:'5px 10px',fontWeight:600,fontFamily:"'JetBrains Mono',monospace",fontSize:11,color:f.accent?'var(--accent2)':'var(--text)'}},String(f.value))
+            )
+          ))
+        )
+      ),
+      h('div',{className:'modal-footer'},
+        h('button',{className:'btn',onClick:onClose},'Close'),
+        h('button',{className:'btn btn-primary',onClick:doPrint},h('i',{className:'ti ti-printer',style:{fontSize:14}}),'Print QR')
+      )
+    )
+  );
+}
+
+/* ────────────── Login Page ────────────── */
+function LoginPage({onLogin,dark,setDark}){
+  const[u,su]=useState('');const[p,sp]=useState('');const[err,se]=useState('');const[loading,sl]=useState(false);
+  const[users]=useLS('bincard-users',DEFAULT_USERS);
+  function go(){
+    if(!u||!p){se('Please enter username and password.');return;}
+    sl(true);se('');
+    setTimeout(()=>{
+      const found=users.find(x=>x.username===u&&x.password===p&&x.active);
+      if(found){onLogin(found);}else{se('Invalid credentials. Please try again.');sl(false);}
+    },500);
+  }
+  return h('div',{className:'login-wrap'},
+    h('div',{className:'login-card'},
+      h('div',{className:'login-logo'},
+        h('div',{className:'login-logo-icon'},'🧵'),
+        h('div',{style:{flex:1}},
+          h('div',{style:{fontWeight:700,fontSize:17,letterSpacing:'-.01em'}},'BinCard ERP'),
+          h('div',{style:{fontSize:11,color:'var(--text3)',marginTop:1}},'American & Efird (Bangladesh) Ltd.')
+        ),
+        h('button',{className:'btn-icon',onClick:()=>setDark(d=>!d)},h('i',{className:`ti ti-${dark?'sun':'moon'}`}))
+      ),
+      h('h2',{style:{fontSize:21,fontWeight:600,marginBottom:6,letterSpacing:'-.02em'}},'Welcome back'),
+      h('p',{style:{fontSize:13,color:'var(--text2)',marginBottom:24}},'Sign in to manage inventory'),
+      err&&h('div',{className:'alert alert-error'},h('i',{className:'ti ti-alert-circle'}),err),
+      h('div',{className:'form-group'},h('label',null,'Username'),h('input',{value:u,onChange:e=>su(e.target.value),placeholder:'Enter username',onKeyDown:e=>e.key==='Enter'&&go(),autoFocus:true})),
+      h('div',{className:'form-group'},h('label',null,'Password'),h('input',{type:'password',value:p,onChange:e=>sp(e.target.value),placeholder:'Enter password',onKeyDown:e=>e.key==='Enter'&&go()})),
+      h('button',{className:'btn btn-primary',style:{width:'100%',justifyContent:'center',padding:'11px',fontSize:14},onClick:go,disabled:loading},
+        loading?h('span',null,h('i',{className:'ti ti-loader-2',style:{fontSize:15,animation:'spin .8s linear infinite'}})):'',
+        loading?'Signing in…':'Sign In'
+      ),
+      h('div',{style:{marginTop:20,padding:14,background:'var(--bg)',borderRadius:10,fontSize:12,border:'1px solid var(--border)'}},
+        h('p',{style:{fontWeight:600,marginBottom:10,color:'var(--text)',fontSize:12}},'Demo accounts:'),
+        [['admin','admin123','Admin','badge-red'],['manager','mgr123','Manager','badge-blue'],['operator','op123','Operator','badge-green'],['viewer','view123','Viewer','badge-gray']].map(([un,pw,rl,bc])=>
+          h('div',{key:un,style:{display:'flex',gap:8,marginBottom:6,alignItems:'center',cursor:'pointer',padding:'4px 6px',borderRadius:6,transition:'background .1s'},onClick:()=>{su(un);sp(pw);}},
+            h('span',{style:{fontFamily:'monospace',color:'var(--info)',fontWeight:600,minWidth:70}},un),
+            h('span',{style:{color:'var(--text3)',fontSize:11}},'/ '+pw),
+            h('span',{className:'badge '+bc,style:{marginLeft:'auto',fontSize:10}},rl)
+          )
+        )
+      )
+    )
+  );
+}
+
+/* ────────────── UNIFIED Entry Modal ────────────── */
+/* Step 1: choose action — New Lot or New Transaction
+   Step 2a (New Lot): fill lot details
+   Step 2b (New Transaction): pick lot → fill qty
+   Step 3: confirm / QR */
+function UnifiedEntryModal({lots,onClose,onSaveLot,onSaveTxn,nextVoucher,currentUser,canAddLot,canAddTxn,defaultMode}){
+  const[step,setStep]=useState(defaultMode?2:1);
+  const[mode,setMode]=useState(defaultMode||null); // 'lot' | 'txn'
+
+  // Lot form
+  const[lotF,setLotF]=useState({lotNo:'',tkt:'PC60',pkgSize:'18/2',supplier:'',openingBalance:'',location:'A'});
+  // Txn form
+  const[txnF,setTxnF]=useState({lotSearch:'',selectedLot:null,transactionType:'Receive',received:'',issued:'',date:today(),note:''});
+  const[err,setErr]=useState('');
+
+  const upLot=(k,v)=>setLotF(p=>({...p,[k]:v}));
+  const upTxn=(k,v)=>setTxnF(p=>({...p,[k]:v}));
+
+  function selectAction(m){setMode(m);setStep(2);setErr('');}
+
+  function saveLot(){
+    if(!lotF.lotNo||!lotF.supplier||lotF.openingBalance===''){setErr('Please fill all required fields.');return;}
+    if(isNaN(lotF.lotNo)||isNaN(lotF.openingBalance)){setErr('Lot No and Balance must be numbers.');return;}
+    if(lots.find(l=>String(l.lotNo)===String(lotF.lotNo))){setErr('Lot No already exists.');return;}
+    const ob=parseFloat(lotF.openingBalance);
+    onSaveLot({lotNo:parseInt(lotF.lotNo),tkt:lotF.tkt,pkgSize:lotF.pkgSize,supplier:lotF.supplier,openingBalance:ob,balance:ob,boxCount:0,location:lotF.location});
+  }
+
+  function saveTxn(){
+    const lot=txnF.selectedLot;
+    if(!lot){setErr('Please select a lot first.');return;}
+    const rcv=parseFloat(txnF.received)||0;const iss=parseFloat(txnF.issued)||0;
+    if(txnF.transactionType==='Receive'&&rcv<=0){setErr('Enter received quantity.');return;}
+    if(txnF.transactionType==='Issue'&&iss<=0){setErr('Enter issued quantity.');return;}
+    if(txnF.transactionType==='Both'&&rcv<=0&&iss<=0){setErr('Enter at least one quantity.');return;}
+    if(!txnF.date){setErr('Enter a date.');return;}
+    const newBal=parseFloat((lot.balance+rcv-iss).toFixed(2));
+    if(newBal<0){setErr('Insufficient balance. Current: '+fmt(lot.balance));return;}
+    const boxNo=`BX-${lot.lotNo}-${String((lot.boxCount||0)+1).padStart(3,'0')}`;
+    onSaveTxn({lotNo:lot.lotNo,tkt:lot.tkt,pkgSize:lot.pkgSize,supplier:lot.supplier,boxNo,date:txnF.date,voucherNo:nextVoucher,transactionType:txnF.transactionType,received:rcv,issued:iss,balance:newBal,openingBalance:lot.balance,location:lot.location,note:txnF.note,by:currentUser.name});
+  }
+
+  const lot=txnF.selectedLot;
+
+  // Render step 1 — choose action
+  const renderStep1=()=>h('div',null,
+    h('p',{style:{color:'var(--text2)',fontSize:13,marginBottom:20}},'What would you like to do?'),
+    h('div',{style:{display:'grid',gap:12}},
+      canAddLot&&h('div',{className:'qa-card',onClick:()=>selectAction('lot')},
+        h('div',{className:'qa-icon ic-green',style:{fontSize:22}},h('i',{className:'ti ti-box-seam'})),
+        h('div',null,
+          h('div',{style:{fontWeight:600,fontSize:14}},'Register New Lot'),
+          h('div',{style:{fontSize:12,color:'var(--text2)',marginTop:3}},'Add a brand-new lot with opening balance, TKT, supplier & location')
+        ),
+        h('i',{className:'ti ti-chevron-right',style:{marginLeft:'auto',color:'var(--text3)',fontSize:16}})
+      ),
+      canAddTxn&&h('div',{className:'qa-card',onClick:()=>selectAction('txn')},
+        h('div',{className:'qa-icon ic-blue',style:{fontSize:22}},h('i',{className:'ti ti-arrows-exchange'})),
+        h('div',null,
+          h('div',{style:{fontWeight:600,fontSize:14}},'Record Transaction'),
+          h('div',{style:{fontSize:12,color:'var(--text2)',marginTop:3}},'Receive or issue stock against an existing lot — generates QR code')
+        ),
+        h('i',{className:'ti ti-chevron-right',style:{marginLeft:'auto',color:'var(--text3)',fontSize:16}})
+      )
+    )
+  );
+
+  // Render step 2a — new lot form
+  const renderLotForm=()=>h('div',null,
+    err&&h('div',{className:'alert alert-error'},h('i',{className:'ti ti-alert-circle'}),err),
+    h('div',{className:'form-row',style:{gridTemplateColumns:'1fr 1fr'}},
+      h('div',{className:'form-group'},
+        h('label',null,'Lot No *'),
+        h('input',{placeholder:'e.g. 72950',value:lotF.lotNo,onChange:e=>upLot('lotNo',e.target.value),autoFocus:true}),
+        h('div',{className:'field-hint'},'Unique numeric identifier')
+      ),
+      h('div',{className:'form-group'},
+        h('label',null,'Opening Balance *'),
+        h('input',{type:'number',step:'0.01',placeholder:'e.g. 6466.79',value:lotF.openingBalance,onChange:e=>upLot('openingBalance',e.target.value)}),
+        h('div',{className:'field-hint'},'Starting stock quantity')
+      )
+    ),
+    h('div',{className:'form-row',style:{gridTemplateColumns:'1fr 1fr'}},
+      h('div',{className:'form-group'},h('label',null,'TKT'),h('select',{value:lotF.tkt,onChange:e=>upLot('tkt',e.target.value)},TKT_OPTIONS.map(t=>h('option',{key:t,value:t},t)))),
+      h('div',{className:'form-group'},h('label',null,'Package Size'),h('select',{value:lotF.pkgSize,onChange:e=>upLot('pkgSize',e.target.value)},PKG_OPTIONS.map(p=>h('option',{key:p,value:p},p))))
+    ),
+    h('div',{className:'form-group'},
+      h('label',null,'Supplier *'),
+      h('select',{value:lotF.supplier,onChange:e=>upLot('supplier',e.target.value)},h('option',{value:''},'Select supplier…'),...SUPPLIERS.map(s=>h('option',{key:s,value:s},s)))
+    ),
+    h('div',{className:'form-group'},h('label',null,'Warehouse Location'),
+      h('div',{style:{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:8}},
+        LOCATIONS.map(loc=>h('button',{key:loc,className:'btn'+(lotF.location===loc?' btn-primary':''),style:{justifyContent:'center',padding:'8px'},onClick:()=>upLot('location',loc)},
+          h('span',{className:`loc-badge loc-${loc}`,style:{width:18,height:18}},loc),' Location '+loc
+        ))
+      )
+    )
+  );
+
+  // Render step 2b — transaction form
+  const renderTxnForm=()=>h('div',null,
+    h('div',{className:'alert alert-info',style:{marginBottom:16}},
+      h('i',{className:'ti ti-ticket'}),
+      h('span',null,'Auto Voucher: '),h('strong',{style:{fontFamily:'monospace'}},nextVoucher)
+    ),
+    err&&h('div',{className:'alert alert-error'},h('i',{className:'ti ti-alert-circle'}),err),
+    // Lot picker
+    h('div',{className:'form-group'},
+      h('label',null,'Select Lot *'),
+      h(LotSearchInput,{lots,value:txnF.lotSearch,onChange:v=>upTxn('lotSearch',v),onSelect:l=>{upTxn('selectedLot',l);upTxn('lotSearch',String(l.lotNo));}}),
+      h('div',{className:'field-hint'},'Search by lot number, supplier name, or TKT')
+    ),
+    // Lot info card
+    lot&&h('div',{className:'lot-card selected',style:{marginBottom:14,cursor:'default'}},
+      h('div',{className:'lot-card-head'},
+        h('span',{className:`loc-badge loc-${lot.location}`},lot.location),
+        h('span',{className:'lot-num'},lot.lotNo),
+        h('span',{className:'badge badge-gray',style:{marginLeft:4}},lot.tkt),
+        h('span',{className:'badge badge-gray'},lot.pkgSize),
+        h('div',{style:{marginLeft:'auto'}},h('span',{className:'badge badge-green'},lot.supplier))
+      ),
+      h('div',{style:{display:'flex',alignItems:'flex-end',justifyContent:'space-between'}},
+        h('div',null,
+          h('div',{className:'lot-balance-label'},'Available Balance'),
+          h('div',{className:'lot-balance'},fmt(lot.balance))
+        ),
+        lot.balance<500&&h('span',{className:'badge badge-red'},h('i',{className:'ti ti-alert-triangle',style:{fontSize:11}}),' Low Stock')
+      )
+    ),
+    // Transaction type
+    h('div',{className:'form-group'},
+      h('label',null,'Transaction Type'),
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8}},
+        TX_TYPES.map(t=>h('button',{key:t,
+          className:'btn'+(txnF.transactionType===t?(t==='Receive'?' btn-success':t==='Issue'?' btn-info':' btn-primary'):''),
+          style:{justifyContent:'center'},onClick:()=>upTxn('transactionType',t)},
+          h('i',{className:'ti '+(t==='Receive'?'ti-arrow-bar-down':t==='Issue'?'ti-arrow-bar-up':'ti-arrows-exchange'),style:{fontSize:13}}),t
+        ))
+      )
+    ),
+    h('div',{className:'form-row',style:{gridTemplateColumns:'1fr 1fr 1fr'}},
+      h('div',{className:'form-group'},
+        h('label',null,'Received Qty'),
+        h('input',{type:'number',step:'0.01',placeholder:'0.00',value:txnF.received,disabled:txnF.transactionType==='Issue',onChange:e=>upTxn('received',e.target.value)})
+      ),
+      h('div',{className:'form-group'},
+        h('label',null,'Issued Qty'),
+        h('input',{type:'number',step:'0.01',placeholder:'0.00',value:txnF.issued,disabled:txnF.transactionType==='Receive',onChange:e=>upTxn('issued',e.target.value)})
+      ),
+      h('div',{className:'form-group'},
+        h('label',null,'Date *'),
+        h('input',{placeholder:'DD/MM/YYYY',value:txnF.date,onChange:e=>upTxn('date',e.target.value)})
+      )
+    ),
+    // Balance preview
+    lot&&(txnF.received||txnF.issued)&&h('div',{className:'alert alert-success',style:{justifyContent:'space-between'}},
+      h('span',null,h('i',{className:'ti ti-calculator'}),' New balance after this transaction:'),
+      h('strong',{style:{fontFamily:'monospace',fontSize:14}},
+        fmt(parseFloat((lot.balance+(parseFloat(txnF.received)||0)-(parseFloat(txnF.issued)||0)).toFixed(2)))
+      )
+    ),
+    h('div',{className:'form-group'},h('label',null,'Remarks (optional)'),h('input',{placeholder:'e.g. Shipment from supplier, Order #12345…',value:txnF.note,onChange:e=>upTxn('note',e.target.value)}))
+  );
+
+  const stepTitles={1:'New Entry',2:mode==='lot'?'Register New Lot':'Record Transaction'};
+  const showBack=step===2&&!defaultMode;
+
+  return h('div',{className:'modal-overlay',onClick:onClose},
+    h('div',{className:'modal',onClick:e=>e.stopPropagation(),style:{maxWidth:580}},
+      h('div',{className:'modal-header'},
+        h('div',null,
+          h('div',{className:'modal-title'},stepTitles[step]||'Entry'),
+          mode&&h('div',{className:'modal-subtitle'},mode==='lot'?'Create a new lot / BinCard':'Record stock movement against an existing lot')
+        ),
+        h('button',{className:'btn-icon',onClick:onClose},h('i',{className:'ti ti-x'}))
+      ),
+      // Wizard indicator (when step2)
+      step===2&&!defaultMode&&h('div',{style:{padding:'0 20px 0'}},
+        h('div',{className:'wizard-steps',style:{marginBottom:0,marginTop:14}},
+          h('div',{className:'wizard-step done'},h('span',{className:'step-num'},h('i',{className:'ti ti-check',style:{fontSize:10}})),'Choose Action'),
+          h('div',{className:'wizard-step active'},h('span',{className:'step-num'},'2'),'Fill Details')
+        )
+      ),
+      h('div',{className:'modal-body'},
+        step===1&&renderStep1(),
+        step===2&&mode==='lot'&&renderLotForm(),
+        step===2&&mode==='txn'&&renderTxnForm()
+      ),
+      step===2&&h('div',{className:'modal-footer'},
+        h('button',{className:'btn',onClick:showBack?()=>{setStep(1);setErr('');}:onClose},
+          showBack?h('span',null,h('i',{className:'ti ti-arrow-left',style:{fontSize:13}}),' Back'):'Cancel'
+        ),
+        mode==='lot'&&h('button',{className:'btn btn-primary',onClick:saveLot},h('i',{className:'ti ti-check',style:{fontSize:13}}),'Save Lot'),
+        mode==='txn'&&h('button',{className:'btn btn-primary',onClick:saveTxn},h('i',{className:'ti ti-qrcode',style:{fontSize:13}}),'Save & Get QR')
+      )
+    )
+  );
+}
+
+/* ────────────── Dashboard ────────────── */
+function Dashboard({lots,transactions,setPage,openEntry}){
+  const totalBalance=lots.reduce((s,l)=>s+l.balance,0);
+  const totalReceived=transactions.reduce((s,t)=>s+t.received,0);
+  const totalIssued=transactions.reduce((s,t)=>s+t.issued,0);
+  const byLoc=LOCATIONS.reduce((o,l)=>{o[l]={count:0,bal:0};return o},{});
+  lots.forEach(l=>{if(byLoc[l.location]){byLoc[l.location].count++;byLoc[l.location].bal+=l.balance;}});
+  const bySupplier={};
+  lots.forEach(l=>{bySupplier[l.supplier]=(bySupplier[l.supplier]||0)+1});
+  const topSup=Object.entries(bySupplier).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const recentTx=transactions.slice(-8).reverse();
+  const lowStock=lots.filter(l=>l.balance<500);
+  return h('div',null,
+    // Quick action strip
+    h('div',{style:{display:'flex',gap:10,marginBottom:20,flexWrap:'wrap'}},
+      h('button',{className:'btn btn-success',onClick:()=>openEntry('txn')},h('i',{className:'ti ti-arrows-exchange',style:{fontSize:14}}),'New Transaction'),
+      h('button',{className:'btn btn-primary',onClick:()=>openEntry('lot')},h('i',{className:'ti ti-box-seam',style:{fontSize:14}}),'Register Lot'),
+      h('button',{className:'btn',onClick:()=>openEntry(null)},h('i',{className:'ti ti-plus',style:{fontSize:14}}),'Quick Entry')
+    ),
+    h('div',{className:'grid-4',style:{marginBottom:20}},
+      h('div',{className:'stat-card',style:{display:'flex',alignItems:'center',gap:14}},h('div',{className:'stat-icon ic-green'},h('i',{className:'ti ti-box'})),h('div',null,h('div',{className:'stat-label'},'Total Lots'),h('div',{className:'stat-val'},lots.length),h('div',{className:'stat-sub'},'Active lots tracked'))),
+      h('div',{className:'stat-card',style:{display:'flex',alignItems:'center',gap:14}},h('div',{className:'stat-icon ic-blue'},h('i',{className:'ti ti-scale'})),h('div',null,h('div',{className:'stat-label'},'Current Balance'),h('div',{className:'stat-val',style:{fontSize:20}},fmt(Math.round(totalBalance))),h('div',{className:'stat-sub'},'Units in stock'))),
+      h('div',{className:'stat-card',style:{display:'flex',alignItems:'center',gap:14}},h('div',{className:'stat-icon ic-green'},h('i',{className:'ti ti-arrow-bar-down'})),h('div',null,h('div',{className:'stat-label'},'Total Received'),h('div',{className:'stat-val',style:{fontSize:20}},fmt(Math.round(totalReceived))),h('div',{className:'stat-sub'},transactions.length+' transactions'))),
+      h('div',{className:'stat-card',style:{display:'flex',alignItems:'center',gap:14}},h('div',{className:'stat-icon ic-amber'},h('i',{className:'ti ti-arrow-bar-up'})),h('div',null,h('div',{className:'stat-label'},'Total Issued'),h('div',{className:'stat-val',style:{fontSize:20}},fmt(Math.round(totalIssued))),h('div',{className:'stat-sub'},'Net: '+(totalReceived>totalIssued?'+':'')+fmt(Math.round(totalReceived-totalIssued)))))
+    ),
+    lowStock.length>0&&h('div',{className:'alert alert-warn',style:{marginBottom:16}},
+      h('i',{className:'ti ti-alert-triangle'}),
+      h('strong',null,lowStock.length+' lot'+(lowStock.length>1?'s':'')+' with low stock'),
+      h('span',{style:{color:'var(--text2)'}},' — '+lowStock.slice(0,4).map(l=>l.lotNo).join(', ')+(lowStock.length>4?' …':''))
+    ),
+    h('div',{className:'grid-2',style:{marginBottom:20}},
+      h('div',{className:'card'},
+        h('div',{className:'card-header'},h('span',{className:'card-title'},'Stock by Location')),
+        LOCATIONS.map(loc=>{
+          const d=byLoc[loc];const pct=lots.length?Math.round(d.count/lots.length*100):0;
+          return h('div',{key:loc,style:{marginBottom:14}},
+            h('div',{style:{display:'flex',alignItems:'center',gap:8,marginBottom:4}},
+              h('span',{className:`loc-badge loc-${loc}`},loc),
+              h('span',{style:{fontSize:13}},'Location '+loc),
+              h('span',{style:{marginLeft:'auto',fontSize:12,color:'var(--text2)'}},d.count+' lots'),
+              h('span',{style:{fontSize:12,color:'var(--text3)',marginLeft:8}},fmt(Math.round(d.bal)))
+            ),
+            h('div',{className:'progress-bar'},h('div',{className:'progress-fill',style:{width:pct+'%'}}))
+          );
+        })
+      ),
+      h('div',{className:'card'},
+        h('div',{className:'card-header'},h('span',{className:'card-title'},'Top Suppliers')),
+        h('table',null,h('tbody',null,topSup.map(([sup,cnt])=>
+          h('tr',{key:sup},h('td',{style:{padding:'7px 0',fontSize:12}},sup),h('td',{style:{textAlign:'right'}},h('span',{className:'badge badge-green'},cnt+' lots')))
+        )))
+      )
+    ),
+    h('div',{className:'card'},
+      h('div',{className:'card-header'},h('span',{className:'card-title'},'Recent Transactions'),h('button',{className:'btn btn-sm',onClick:()=>setPage('transactions')},'View All')),
+      h('div',{className:'table-wrap'},
+        h('table',null,
+          h('thead',null,h('tr',null,h('th',null,'Voucher'),h('th',null,'Lot No'),h('th',null,'TKT'),h('th',null,'Type'),h('th',null,'Date'),h('th',null,'Received'),h('th',null,'Issued'),h('th',null,'Balance'),h('th',null,'Loc'))),
+          h('tbody',null,recentTx.map(t=>h('tr',{key:t.id},
+            h('td',null,h('span',{className:'mono'},t.voucherNo)),
+            h('td',null,h('span',{className:'font-mono',style:{fontWeight:700,fontSize:12}},t.lotNo)),
+            h('td',null,h('span',{className:'badge badge-gray'},t.tkt)),
+            h('td',null,h('span',{className:'badge '+(t.transactionType==='Receive'?'badge-green':t.transactionType==='Issue'?'badge-red':'badge-amber')},t.transactionType)),
+            h('td',null,h('span',{className:'mono'},t.date)),
+            h('td',null,t.received?h('span',{className:'trend-up'},'+'+fmt(t.received)):'—'),
+            h('td',null,t.issued?h('span',{className:'trend-down'},'-'+fmt(t.issued)):'—'),
+            h('td',null,h('span',{style:{fontWeight:600}},fmt(t.balance))),
+            h('td',null,h('span',{className:`loc-badge loc-${t.location}`},t.location))
+          )))
+        )
+      )
+    )
+  );
+}
+
+/* ────────────── Lots Page ────────────── */
+function LotsPage({lots,transactions,user,openEntry,onViewHistory,onQR}){
+  const[search,ss]=useState('');const[locF,slf]=useState('');const[supF,ssf]=useState('');const[tktF,stf]=useState('');
+  const can=p=>ROLES[user.role].perms.includes(p);
+  const suppliers=[...new Set(lots.map(l=>l.supplier))].sort();
+  const filtered=lots.filter(l=>{
+    if(search&&!String(l.lotNo).includes(search)&&!l.supplier.toLowerCase().includes(search.toLowerCase())&&!l.tkt.toLowerCase().includes(search.toLowerCase()))return false;
+    if(locF&&l.location!==locF)return false;
+    if(supF&&l.supplier!==supF)return false;
+    if(tktF&&l.tkt!==tktF)return false;
+    return true;
+  });
+  return h('div',null,
+    h('div',{style:{display:'flex',gap:10,marginBottom:16,flexWrap:'wrap',alignItems:'center'}},
+      h('div',{className:'search-bar'},h('i',{className:'ti ti-search',style:{color:'var(--text3)',fontSize:15,flexShrink:0}}),h('input',{placeholder:'Search lot, supplier, TKT…',value:search,onChange:e=>ss(e.target.value)})),
+      h('div',{style:{width:130}},h('select',{value:locF,onChange:e=>slf(e.target.value)},h('option',{value:''},'All Locations'),...LOCATIONS.map(l=>h('option',{key:l,value:l},'Location '+l)))),
+      h('div',{style:{width:110}},h('select',{value:tktF,onChange:e=>stf(e.target.value)},h('option',{value:''},'All TKT'),...TKT_OPTIONS.map(t=>h('option',{key:t,value:t},t)))),
+      h('div',{style:{width:200}},h('select',{value:supF,onChange:e=>ssf(e.target.value)},h('option',{value:''},'All Suppliers'),...suppliers.map(s=>h('option',{key:s,value:s},s)))),
+      h('div',{style:{marginLeft:'auto',display:'flex',gap:8}},
+        can('add_txn')&&h('button',{className:'btn btn-success',onClick:()=>openEntry('txn')},h('i',{className:'ti ti-arrows-exchange',style:{fontSize:13}}),'New Transaction'),
+        can('add_lot')&&h('button',{className:'btn btn-primary',onClick:()=>openEntry('lot')},h('i',{className:'ti ti-plus',style:{fontSize:13}}),'New Lot')
+      )
+    ),
+    h('p',{style:{fontSize:12,color:'var(--text3)',marginBottom:10}},filtered.length+' of '+lots.length+' lots'),
+    h('div',{className:'card',style:{padding:0,overflow:'hidden'}},
+      h('div',{className:'table-wrap'},
+        h('table',null,
+          h('thead',null,h('tr',null,h('th',null,'Lot No'),h('th',null,'TKT'),h('th',null,'Pkg Size'),h('th',null,'Supplier'),h('th',null,'Opening Bal'),h('th',null,'Current Balance'),h('th',null,'Loc'),h('th',null,'Actions'))),
+          h('tbody',null,filtered.length===0
+            ?h('tr',null,h('td',{colSpan:8},h('div',{className:'empty-state'},h('i',{className:'ti ti-inbox'}),'No lots found')))
+            :filtered.map(l=>h('tr',{key:l.lotNo},
+              h('td',null,h('span',{className:'font-mono',style:{fontWeight:700,fontSize:13}},l.lotNo)),
+              h('td',null,h('span',{className:'badge badge-gray'},l.tkt)),
+              h('td',null,l.pkgSize),
+              h('td',null,h('span',{style:{fontSize:12}},l.supplier)),
+              h('td',null,h('span',{className:'mono'},fmt(l.openingBalance))),
+              h('td',null,h('span',{style:{fontWeight:700,color:l.balance<500?'var(--danger)':l.balance<2000?'var(--warn)':'var(--accent2)'}},fmt(l.balance))),
+              h('td',null,h('span',{className:`loc-badge loc-${l.location}`},l.location)),
+              h('td',null,h('div',{style:{display:'flex',gap:4}},
+                can('add_txn')&&h('button',{className:'btn btn-sm btn-success',onClick:()=>openEntry('txn',l),title:'New Transaction'},h('i',{className:'ti ti-arrows-exchange',style:{fontSize:12}}),'Transact'),
+                h('button',{className:'btn-icon',title:'History',onClick:()=>onViewHistory(l)},h('i',{className:'ti ti-history',style:{fontSize:14}})),
+                h('button',{className:'btn-icon',title:'QR Code',onClick:()=>onQR(l)},h('i',{className:'ti ti-qrcode',style:{fontSize:14}}))
+              ))
+            ))
+          )
+        )
+      )
+    )
+  );
+}
+
+/* ────────────── Transactions Page ────────────── */
+function TransactionsPage({lots,transactions,user,openEntry,onQR}){
+  const[search,ss]=useState('');const[typeF,stf]=useState('');const[locF,slf]=useState('');const[tab,setTab]=useState('all');
+  const can=p=>ROLES[user.role].perms.includes(p);
+  const filtered=transactions.filter(t=>{
+    if(tab==='receive'&&t.transactionType!=='Receive')return false;
+    if(tab==='issue'&&t.transactionType!=='Issue')return false;
+    if(tab==='both'&&t.transactionType!=='Both')return false;
+    if(search&&!String(t.lotNo).includes(search)&&!String(t.voucherNo).includes(search)&&!t.supplier.toLowerCase().includes(search.toLowerCase()))return false;
+    if(typeF&&t.transactionType!==typeF)return false;
+    if(locF&&t.location!==locF)return false;
+    return true;
+  }).slice().reverse();
+  return h('div',null,
+    h('div',{style:{display:'flex',gap:10,marginBottom:16,flexWrap:'wrap',alignItems:'center'}},
+      h('div',{className:'search-bar'},h('i',{className:'ti ti-search',style:{color:'var(--text3)',fontSize:15,flexShrink:0}}),h('input',{placeholder:'Search lot, voucher, supplier…',value:search,onChange:e=>ss(e.target.value)})),
+      h('div',{style:{width:140}},h('select',{value:locF,onChange:e=>slf(e.target.value)},h('option',{value:''},'All Locations'),...LOCATIONS.map(l=>h('option',{key:l,value:l},'Location '+l)))),
+      can('add_txn')&&h('button',{className:'btn btn-success',style:{marginLeft:'auto'},onClick:()=>openEntry('txn')},h('i',{className:'ti ti-plus',style:{fontSize:13}}),'New Transaction')
+    ),
+    h('div',{className:'tab-bar'},
+      ['all','receive','issue','both'].map(t=>h('div',{key:t,className:'tab'+(tab===t?' active':''),onClick:()=>setTab(t)},t.charAt(0).toUpperCase()+t.slice(1)))
+    ),
+    h('p',{style:{fontSize:12,color:'var(--text3)',marginBottom:10}},filtered.length+' transactions'),
+    h('div',{className:'card',style:{padding:0,overflow:'hidden'}},
+      h('div',{className:'table-wrap'},
+        h('table',null,
+          h('thead',null,h('tr',null,h('th',null,'Voucher'),h('th',null,'Lot No'),h('th',null,'TKT'),h('th',null,'Box No'),h('th',null,'Date'),h('th',null,'Type'),h('th',null,'Received'),h('th',null,'Issued'),h('th',null,'Balance'),h('th',null,'By'),h('th',null,'Loc'),h('th',null,'QR'))),
+          h('tbody',null,filtered.length===0
+            ?h('tr',null,h('td',{colSpan:12},h('div',{className:'empty-state'},h('i',{className:'ti ti-inbox'}),'No transactions found')))
+            :filtered.slice(0,200).map(t=>h('tr',{key:t.id},
+              h('td',null,h('span',{className:'mono'},t.voucherNo)),
+              h('td',null,h('span',{className:'font-mono',style:{fontWeight:700,fontSize:12}},t.lotNo)),
+              h('td',null,h('span',{className:'badge badge-gray',style:{fontSize:10}},t.tkt)),
+              h('td',null,h('span',{className:'mono',style:{fontSize:11}},t.boxNo)),
+              h('td',null,h('span',{className:'mono',style:{fontSize:11}},t.date)),
+              h('td',null,h('span',{className:'badge '+(t.transactionType==='Receive'?'badge-green':t.transactionType==='Issue'?'badge-red':'badge-amber'),style:{fontSize:10}},t.transactionType)),
+              h('td',null,t.received?h('span',{className:'trend-up',style:{fontSize:12}},'+'+fmt(t.received)):'—'),
+              h('td',null,t.issued?h('span',{className:'trend-down',style:{fontSize:12}},'-'+fmt(t.issued)):'—'),
+              h('td',null,h('span',{style:{fontWeight:700,fontSize:12,fontFamily:'monospace'}},fmt(t.balance))),
+              h('td',null,h('span',{style:{fontSize:11,color:'var(--text2)'}},t.by||'—')),
+              h('td',null,h('span',{className:`loc-badge loc-${t.location}`},t.location)),
+              h('td',null,h('button',{className:'btn-icon',onClick:()=>onQR(t),title:'QR'},h('i',{className:'ti ti-qrcode',style:{fontSize:13}})))
+            ))
+          )
+        )
+      )
+    )
+  );
+}
+
+/* ────────────── History Modal ────────────── */
+function HistoryModal({lot,transactions,onClose,onQR,openEntry,canAddTxn}){
+  const txs=transactions.filter(t=>t.lotNo===lot.lotNo).slice().sort((a,b)=>a.voucherNo-b.voucherNo);
+  return h('div',{className:'modal-overlay',onClick:onClose},
+    h('div',{className:'modal',onClick:e=>e.stopPropagation(),style:{maxWidth:820}},
+      h('div',{className:'modal-header'},
+        h('div',null,
+          h('div',{className:'modal-title'},'Lot History — '+lot.lotNo),
+          h('div',{className:'modal-subtitle'},lot.supplier+' · '+lot.tkt+' · '+lot.pkgSize+' · Location '+lot.location)
+        ),
+        h('div',{style:{display:'flex',gap:8,alignItems:'center'}},
+          canAddTxn&&h('button',{className:'btn btn-success btn-sm',onClick:()=>{onClose();openEntry('txn',lot);}},h('i',{className:'ti ti-arrows-exchange',style:{fontSize:12}}),'New Transaction'),
+          h('button',{className:'btn-icon',onClick:onClose},h('i',{className:'ti ti-x'}))
+        )
+      ),
+      h('div',{className:'modal-body',style:{padding:'14px 16px'}},
+        h('div',{style:{display:'flex',gap:10,marginBottom:14,flexWrap:'wrap',alignItems:'center'}},
+          h('span',{className:'badge badge-gray'},'Opening: '+fmt(lot.openingBalance)),
+          h('span',{className:'badge badge-green',style:{fontWeight:700,fontSize:12}},'Balance: '+fmt(lot.balance)),
+          h('span',{className:'badge badge-blue'},txs.length+' transactions'),
+          h('span',{className:`loc-badge loc-${lot.location}`},lot.location)
+        ),
+        h('div',{className:'table-wrap'},
+          h('table',null,
+            h('thead',null,h('tr',null,h('th',null,'Voucher'),h('th',null,'Box No'),h('th',null,'Date'),h('th',null,'Type'),h('th',null,'Opening Bal'),h('th',null,'Received'),h('th',null,'Issued'),h('th',null,'Closing Bal'),h('th',null,'By'),h('th',null,'QR'))),
+            h('tbody',null,txs.length===0
+              ?h('tr',null,h('td',{colSpan:10},h('div',{className:'empty-state'},'No transactions yet')))
+              :txs.map(t=>h('tr',{key:t.id},
+                h('td',null,h('span',{className:'mono'},t.voucherNo)),
+                h('td',null,h('span',{className:'mono',style:{fontSize:11}},t.boxNo)),
+                h('td',null,h('span',{className:'mono',style:{fontSize:11}},t.date)),
+                h('td',null,h('span',{className:'badge '+(t.transactionType==='Receive'?'badge-green':t.transactionType==='Issue'?'badge-red':'badge-amber'),style:{fontSize:10}},t.transactionType)),
+                h('td',null,h('span',{style:{fontSize:12,fontFamily:'monospace'}},fmt(t.openingBalance))),
+                h('td',null,t.received?h('span',{className:'trend-up',style:{fontSize:12}},'+'+fmt(t.received)):'—'),
+                h('td',null,t.issued?h('span',{className:'trend-down',style:{fontSize:12}},'-'+fmt(t.issued)):'—'),
+                h('td',null,h('span',{style:{fontWeight:700,fontSize:12,fontFamily:'monospace'}},fmt(t.balance))),
+                h('td',null,h('span',{style:{fontSize:11,color:'var(--text2)'}},t.by||'—')),
+                h('td',null,h('button',{className:'btn-icon',onClick:()=>onQR(t)},h('i',{className:'ti ti-qrcode',style:{fontSize:12}})))
+              ))
+            )
+          )
+        )
+      ),
+      h('div',{className:'modal-footer'},h('button',{className:'btn',onClick:onClose},'Close'))
+    )
+  );
+}
+
+/* ────────────── Users Page ────────────── */
+function UsersPage({currentUser}){
+  const[users,setUsers]=useLS('bincard-users',DEFAULT_USERS);
+  const[showAdd,sa]=useState(false);
+  const[form,sf]=useState({name:'',username:'',password:'',role:'operator',email:''});
+  const can=ROLES[currentUser.role].perms.includes('manage_users');
+  const up=(k,v)=>sf(p=>({...p,[k]:v}));
+  function addUser(){
+    if(!form.name||!form.username||!form.password){alert('Fill name, username and password.');return;}
+    if(users.find(u=>u.username===form.username)){alert('Username already exists.');return;}
+    setUsers(u=>[...u,{...form,id:Date.now(),active:true}]);
+    sf({name:'',username:'',password:'',role:'operator',email:''});sa(false);
+  }
+  function toggle(id){setUsers(u=>u.map(x=>x.id===id?{...x,active:!x.active}:x))}
+  function changeRole(id,role){setUsers(u=>u.map(x=>x.id===id?{...x,role}:x))}
+  function resetPwd(id,newPwd){if(newPwd)setUsers(u=>u.map(x=>x.id===id?{...x,password:newPwd}:x))}
+  return h('div',null,
+    h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}},
+      h('p',{style:{fontSize:12,color:'var(--text3)'}},users.length+' users registered'),
+      can&&h('button',{className:'btn btn-primary',onClick:()=>sa(s=>!s)},h('i',{className:'ti ti-plus',style:{fontSize:14}}),showAdd?'Cancel':'Add User')
+    ),
+    showAdd&&h('div',{className:'card',style:{marginBottom:16}},
+      h('div',{className:'card-title',style:{marginBottom:14}},'New User'),
+      h('div',{className:'form-row',style:{gridTemplateColumns:'1fr 1fr 1fr'}},
+        h('div',{className:'form-group'},h('label',null,'Full Name *'),h('input',{value:form.name,onChange:e=>up('name',e.target.value),placeholder:'Full name'})),
+        h('div',{className:'form-group'},h('label',null,'Username *'),h('input',{value:form.username,onChange:e=>up('username',e.target.value),placeholder:'username'})),
+        h('div',{className:'form-group'},h('label',null,'Password *'),h('input',{type:'password',value:form.password,onChange:e=>up('password',e.target.value),placeholder:'Password'}))
+      ),
+      h('div',{className:'form-row',style:{gridTemplateColumns:'1fr 1fr'}},
+        h('div',{className:'form-group'},h('label',null,'Email'),h('input',{value:form.email,onChange:e=>up('email',e.target.value),placeholder:'email@ae.com'})),
+        h('div',{className:'form-group'},h('label',null,'Role'),h('select',{value:form.role,onChange:e=>up('role',e.target.value)},Object.entries(ROLES).map(([k,v])=>h('option',{key:k,value:k},v.label))))
+      ),
+      h('button',{className:'btn btn-primary',onClick:addUser},h('i',{className:'ti ti-check'}),'Create User')
+    ),
+    h('div',{className:'card',style:{padding:0,overflow:'hidden'}},
+      h('table',null,
+        h('thead',null,h('tr',null,h('th',null,'User'),h('th',null,'Username'),h('th',null,'Role'),h('th',null,'Email'),h('th',null,'Status'),can&&h('th',null,'Actions'))),
+        h('tbody',null,users.map(u=>h('tr',{key:u.id},
+          h('td',null,h('div',{style:{display:'flex',alignItems:'center',gap:8}},
+            h('div',{className:'avatar',style:{width:30,height:30,fontSize:11}},u.name.split(' ').map(n=>n[0]).join('').slice(0,2)),
+            h('span',null,u.name)
+          )),
+          h('td',null,h('span',{className:'font-mono',style:{fontSize:12}},u.username)),
+          h('td',null,can&&u.id!==1
+            ?h('select',{value:u.role,onChange:e=>changeRole(u.id,e.target.value),style:{width:'auto',padding:'4px 8px',fontSize:12}},Object.entries(ROLES).map(([k,v])=>h('option',{key:k,value:k},v.label)))
+            :h('span',{className:'badge '+ROLES[u.role].color},ROLES[u.role].label)
+          ),
+          h('td',null,h('span',{style:{fontSize:12,color:'var(--text2)'}},u.email||'—')),
+          h('td',null,h('span',{className:'badge '+(u.active?'badge-green':'badge-gray')},u.active?'Active':'Inactive')),
+          can&&h('td',null,h('div',{style:{display:'flex',gap:6}},
+            u.id!==1&&h('button',{className:'btn btn-sm',onClick:()=>toggle(u.id)},u.active?'Deactivate':'Activate'),
+            can&&h('button',{className:'btn btn-sm',onClick:()=>{const p=prompt('New password for '+u.username+':');resetPwd(u.id,p);}},h('i',{className:'ti ti-key',style:{fontSize:12}}),'Reset Pwd')
+          ))
+        )))
+      )
+    )
+  );
+}
+
+/* ────────────── Reports Page ────────────── */
+function ReportsPage({lots,transactions}){
+  const totalBal=lots.reduce((s,l)=>s+l.balance,0);
+  const totalRcv=transactions.reduce((s,t)=>s+t.received,0);
+  const totalIss=transactions.reduce((s,t)=>s+t.issued,0);
+  const bySup={};lots.forEach(l=>{if(!bySup[l.supplier])bySup[l.supplier]={lots:0,bal:0};bySup[l.supplier].lots++;bySup[l.supplier].bal+=l.balance;});
+  const byTkt={};lots.forEach(l=>{if(!byTkt[l.tkt])byTkt[l.tkt]={lots:0,bal:0};byTkt[l.tkt].lots++;byTkt[l.tkt].bal+=l.balance;});
+  const byLoc={};lots.forEach(l=>{if(!byLoc[l.location])byLoc[l.location]={lots:0,bal:0};byLoc[l.location].lots++;byLoc[l.location].bal+=l.balance;});
+  return h('div',null,
+    h('div',{className:'grid-3',style:{marginBottom:20}},
+      h('div',{className:'stat-card'},h('div',{className:'stat-label'},'Total Balance'),h('div',{className:'stat-val',style:{fontSize:22}},fmt(Math.round(totalBal)))),
+      h('div',{className:'stat-card'},h('div',{className:'stat-label'},'Total Received (All Time)'),h('div',{className:'stat-val',style:{fontSize:22}},fmt(Math.round(totalRcv)))),
+      h('div',{className:'stat-card'},h('div',{className:'stat-label'},'Total Issued (All Time)'),h('div',{className:'stat-val',style:{fontSize:22}},fmt(Math.round(totalIss))))
+    ),
+    h('div',{className:'grid-2',style:{marginBottom:16}},
+      h('div',{className:'card'},
+        h('div',{className:'card-header'},h('span',{className:'card-title'},'Balance by Supplier')),
+        h('table',null,
+          h('thead',null,h('tr',null,h('th',null,'Supplier'),h('th',null,'Lots'),h('th',null,'Balance'),h('th',null,'Share'))),
+          h('tbody',null,Object.entries(bySup).sort((a,b)=>b[1].bal-a[1].bal).map(([s,d])=>
+            h('tr',{key:s},
+              h('td',{style:{fontSize:12}},s),
+              h('td',null,h('span',{className:'badge badge-gray'},d.lots)),
+              h('td',null,h('span',{style:{fontFamily:'monospace',fontWeight:600,fontSize:12}},fmt(Math.round(d.bal)))),
+              h('td',null,h('div',{style:{display:'flex',alignItems:'center',gap:6}},
+                h('div',{className:'progress-bar',style:{width:70,flex:'none'}},h('div',{className:'progress-fill',style:{width:Math.round(d.bal/totalBal*100)+'%'}})),
+                h('span',{style:{fontSize:11,color:'var(--text2)'}},Math.round(d.bal/totalBal*100)+'%')
+              ))
+            )
+          ))
+        )
+      ),
+      h('div',{className:'card'},
+        h('div',{className:'card-header'},h('span',{className:'card-title'},'Balance by TKT')),
+        h('table',null,
+          h('thead',null,h('tr',null,h('th',null,'TKT'),h('th',null,'Lots'),h('th',null,'Balance'),h('th',null,'Share'))),
+          h('tbody',null,Object.entries(byTkt).sort((a,b)=>b[1].bal-a[1].bal).map(([t,d])=>
+            h('tr',{key:t},
+              h('td',null,h('span',{className:'badge badge-blue'},t)),
+              h('td',null,h('span',{className:'badge badge-gray'},d.lots)),
+              h('td',null,h('span',{style:{fontFamily:'monospace',fontWeight:600,fontSize:12}},fmt(Math.round(d.bal)))),
+              h('td',null,h('div',{style:{display:'flex',alignItems:'center',gap:6}},
+                h('div',{className:'progress-bar',style:{width:70,flex:'none'}},h('div',{className:'progress-fill',style:{width:Math.round(d.bal/totalBal*100)+'%'}})),
+                h('span',{style:{fontSize:11,color:'var(--text2)'}},Math.round(d.bal/totalBal*100)+'%')
+              ))
+            )
+          ))
+        )
+      )
+    ),
+    h('div',{className:'card'},
+      h('div',{className:'card-header'},h('span',{className:'card-title'},'Balance by Location')),
+      h('div',{style:{display:'flex',gap:16,flexWrap:'wrap'}},
+        Object.entries(byLoc).map(([loc,d])=>
+          h('div',{key:loc,style:{flex:'1 1 180px',padding:'16px',background:'var(--bg)',borderRadius:10,border:'1px solid var(--border)'}},
+            h('div',{style:{display:'flex',alignItems:'center',gap:8,marginBottom:10}},h('span',{className:`loc-badge loc-${loc}`},loc),h('span',{style:{fontWeight:600,fontSize:13}},'Location '+loc)),
+            h('div',{style:{fontSize:22,fontWeight:700,fontFamily:'monospace',color:'var(--accent2)'}},fmt(Math.round(d.bal))),
+            h('div',{style:{fontSize:11,color:'var(--text2)',marginTop:4}},d.lots+' lots · '+Math.round(d.bal/totalBal*100)+'% of total')
+          )
+        )
+      )
+    )
+  );
+}
+
+/* ────────────── Main App ────────────── */
+function App(){
+  const[dark,setDark]=useLS('bincard-dark',false);
+  const[user,setUser]=useLS('bincard-user',null);
+  const[lots,setLots]=useLS('bincard-lots',SEED.lots);
+  const[transactions,setTxns]=useLS('bincard-txns',SEED.transactions);
+  const[nextVoucher,setNV]=useLS('bincard-voucher',SEED.nextVoucher);
+  const[page,setPage]=useState('dashboard');
+  const[sideCollapsed,setSC]=useState(false);
+  const[entryModal,setEntryModal]=useState(null); // null | {mode:'lot'|'txn'|null, preselectedLot?}
+  const[qrData,setQrData]=useState(null);
+  const[historyLot,setHistoryLot]=useState(null);
+
+  useEffect(()=>{document.documentElement.setAttribute('data-dark',dark);},[dark]);
+
+  function showQR(t){
+    setQrData({
+      text:`LOT:${t.lotNo}|VCH:${t.voucherNo||t.lotNo}|DATE:${t.date||''}|TYPE:${t.transactionType||'LOT'}|BAL:${t.balance}|LOC:${t.location}`,
+      title:t.voucherNo?'Voucher #'+t.voucherNo:'Lot '+t.lotNo,
+      subtitle:(t.supplier||'')+(t.tkt?' — '+t.tkt:''),
+      fields:[
+        {label:'Lot No',value:t.lotNo,accent:true},
+        {label:'Supplier',value:t.supplier||'—'},
+        {label:'TKT',value:t.tkt||'—'},
+        {label:'Pkg Size',value:t.pkgSize||'—'},
+        ...(t.voucherNo?[
+          {label:'Voucher No',value:t.voucherNo,accent:true},
+          {label:'Type',value:t.transactionType},
+          {label:'Date',value:t.date},
+          {label:'Received',value:t.received||'—'},
+          {label:'Issued',value:t.issued||'—'},
+          {label:'Closing Bal',value:fmt(t.balance),accent:true}
+        ]:[{label:'Balance',value:fmt(t.balance),accent:true}]),
+        {label:'Location',value:t.location}
+      ]
+    });
+  }
+
+  // openEntry(mode, preselectedLot?)
+  function openEntry(mode,preselectedLot){
+    setEntryModal({mode,preselectedLot});
+  }
+
+  function saveLot(lot){
+    setLots(prev=>[...prev,lot]);
+    setEntryModal(null);
+  }
+
+  function saveTxn(txn){
+    const t={...txn,id:txn.voucherNo};
+    setTxns(prev=>[...prev,t]);
+    setLots(prev=>prev.map(l=>l.lotNo===txn.lotNo?{...l,balance:txn.balance,boxCount:(l.boxCount||0)+1}:l));
+    setNV(txn.voucherNo+1);
+    setEntryModal(null);
+    showQR(t);
+  }
+
+  const can=p=>user&&ROLES[user.role]&&ROLES[user.role].perms.includes(p);
+
+  if(!user)return h(LoginPage,{onLogin:setUser,dark,setDark});
+
+  const NAV=[
+    {id:'dashboard',icon:'ti-dashboard',label:'Dashboard'},
+    {id:'lots',icon:'ti-box',label:'Lots / BinCards'},
+    {id:'transactions',icon:'ti-arrows-exchange',label:'Transactions'},
+    ...(can('reports')?[{id:'reports',icon:'ti-chart-bar',label:'Reports'}]:[]),
+    ...(can('manage_users')?[{id:'users',icon:'ti-users',label:'Users',section:'Admin'}]:[]),
+  ];
+  const TITLES={dashboard:'Dashboard',lots:'Lots & BinCards',transactions:'Transaction Ledger',reports:'Reports & Analytics',users:'User Management'};
+
+  return h('div',{className:'app'},
+    h('div',{className:'sidebar'+(sideCollapsed?' collapsed':'')},
+      h('div',{className:'logo',onClick:()=>setSC(s=>!s),title:'Toggle sidebar'},
+        h('div',{className:'logo-icon'},'🧵'),
+        h('div',{className:'logo-text'},'BinCard ERP',h('small',null,'A&E Bangladesh'))
+      ),
+      h('nav',{className:'nav'},
+        NAV.map((n,i)=>[
+          n.section&&(!NAV[i-1]||NAV[i-1].section!==n.section)&&h('div',{key:'s'+n.id,className:'nav-section'},n.section),
+          h('div',{key:n.id,className:'nav-item'+(page===n.id?' active':''),onClick:()=>setPage(n.id)},
+            h('i',{className:'ti '+n.icon}),h('span',{className:'nav-label'},n.label)
+          )
+        ])
+      ),
+      h('div',{className:'user-bar'},
+        h('div',{className:'avatar'},user.name.split(' ').map(n=>n[0]).join('').slice(0,2)),
+        h('div',{className:'user-info'},
+          h('div',{className:'user-name'},user.name),
+          h('div',{className:'user-role'},ROLES[user.role].label)
+        ),
+        h('button',{className:'btn-icon',style:{background:'transparent',border:'none',color:'rgba(200,216,204,.4)'},onClick:()=>setUser(null),title:'Logout'},h('i',{className:'ti ti-logout',style:{fontSize:15}}))
+      )
+    ),
+    h('div',{className:'main'+(sideCollapsed?' collapsed':'')},
+      h('div',{className:'topbar'},
+        h('div',{className:'topbar-left'},
+          h('div',{className:'topbar-title'},TITLES[page]||page),
+          h('div',{className:'topbar-sub'},'American & Efird (Bangladesh) Ltd.')
+        ),
+        h('div',{className:'topbar-actions'},
+          // Global quick entry button
+          (can('add_txn')||can('add_lot'))&&h('button',{className:'btn btn-primary btn-sm',onClick:()=>openEntry(null)},h('i',{className:'ti ti-plus',style:{fontSize:13}}),'New Entry'),
+          h('div',{className:'separator'}),
+          h('button',{className:'btn-icon',onClick:()=>setDark(d=>!d),title:'Toggle theme'},h('i',{className:`ti ti-${dark?'sun':'moon'}`})),
+          h('div',{className:'separator'}),
+          h('div',{style:{display:'flex',alignItems:'center',gap:6}},
+            h('div',{className:'avatar',style:{width:26,height:26,fontSize:10}},user.name.split(' ').map(n=>n[0]).join('').slice(0,2)),
+            h('span',{style:{fontSize:12,fontWeight:500}},user.name),
+            h('span',{className:'badge '+ROLES[user.role].color,style:{fontSize:10}},ROLES[user.role].label)
+          )
+        )
+      ),
+      h('div',{className:'content'},
+        page==='dashboard'&&h(Dashboard,{lots,transactions,setPage,openEntry}),
+        page==='lots'&&h(LotsPage,{lots,transactions,user,openEntry,onViewHistory:l=>setHistoryLot(l),onQR:showQR}),
+        page==='transactions'&&h(TransactionsPage,{lots,transactions,user,openEntry,onQR:showQR}),
+        page==='reports'&&h(ReportsPage,{lots,transactions}),
+        page==='users'&&h(UsersPage,{currentUser:user})
+      )
+    ),
+    // Unified Entry Modal
+    entryModal&&h(UnifiedEntryModal,{
+      lots,
+      onClose:()=>setEntryModal(null),
+      onSaveLot:saveLot,
+      onSaveTxn:saveTxn,
+      nextVoucher,
+      currentUser:user,
+      canAddLot:can('add_lot'),
+      canAddTxn:can('add_txn'),
+      defaultMode:entryModal.mode,
+      preselectedLot:entryModal.preselectedLot
+    }),
+    // History Modal
+    historyLot&&h(HistoryModal,{
+      lot:historyLot,transactions,
+      onClose:()=>setHistoryLot(null),
+      onQR:showQR,
+      openEntry,
+      canAddTxn:can('add_txn')
+    }),
+    // QR Modal
+    qrData&&h(QRModal,{data:qrData,onClose:()=>setQrData(null)})
+  );
+}
+
+ReactDOM.render(h(App),document.getElementById('root'));
+</script>
+</body>
+</html>
